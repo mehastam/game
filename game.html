@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102f4b">
+<title>ماجراجویی در دنیای صدا | آزمایشگاه علوم دوم</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{
+ --ink:#16334b;--navy:#102f4b;--teal:#1b8b91;--mint:#dff5ee;--gold:#ffca66;
+ --coral:#ff806d;--sky:#dff2ff;--paper:#fffdf7;--lav:#eee8ff;--muted:#60788a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#e8f0f3;color:var(--ink);font-family:"Vazirmatn",Tahoma,Arial,sans-serif}
+button{font:inherit;cursor:pointer;border:0}
+.shell{max-width:980px;margin:18px auto;padding:14px}
+.app{background:var(--paper);border:1px solid #dce8e8;border-radius:28px;overflow:hidden;box-shadow:0 18px 55px #18394b1c}
+.top{position:relative;overflow:hidden;background:linear-gradient(125deg,#102f4b,#176b79 68%,#25958d);color:white;padding:25px 24px 20px}
+.top:before,.top:after{content:"";position:absolute;border-radius:50%;background:#ffffff0d}
+.top:before{width:240px;height:240px;left:-60px;top:-130px}.top:after{width:180px;height:180px;right:35%;bottom:-140px}
+.toprow{position:relative;z-index:1;display:flex;align-items:center;gap:15px}
+.logo{width:70px;height:70px;flex:none;border-radius:22px;background:#ffffff1a;display:grid;place-items:center;font-size:39px;border:1px solid #ffffff30}
+h1{font-size:clamp(23px,4vw,34px);line-height:1.35;margin:0;font-weight:900}
+.subtitle{margin:5px 0 0;color:#d9f3f0;font-size:14px}
+.topmeta{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:7px;background:#ffffff18;border:1px solid #ffffff30;padding:7px 12px;border-radius:30px;font-size:12px;color:#efffff}
+.progresswrap{display:flex;align-items:center;gap:10px;min-width:170px;flex:1;max-width:300px}
+.progress{height:8px;background:#ffffff30;border-radius:20px;overflow:hidden;flex:1}
+.progress span{height:100%;display:block;width:20%;background:var(--gold);border-radius:20px;transition:width .3s}
+.progresslabel{font-size:12px;color:#efffff;white-space:nowrap}
+.content{padding:18px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px}
+.stepbtn{background:#edf3f4;color:#526b7b;border-radius:15px;padding:10px 6px;min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:.2s}
+.stepbtn .num{font-size:11px;font-weight:800;opacity:.8}
+.stepbtn .em{font-size:24px;line-height:1.1}
+.stepbtn .st{font-size:11px;font-weight:800}
+.stepbtn.active{background:#173f59;color:white;box-shadow:0 5px 14px #173f5930;transform:translateY(-2px)}
+.stepbtn.done{background:#dff3e8;color:#236747}
+.scene{background:linear-gradient(145deg,#f1f8f6,#edf5fb);border:1px solid #dfebeb;border-radius:23px;padding:18px;min-height:320px;position:relative;overflow:hidden}
+.scenehead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.kicker{font-size:12px;color:#277c80;font-weight:900;letter-spacing:.2px}
+h2{font-size:clamp(21px,3vw,27px);line-height:1.4;margin:4px 0 5px}
+.intro{font-size:14px;line-height:1.9;color:#526b7b;margin:0;max-width:620px}
+.sceneart{display:flex;justify-content:center;align-items:center;min-height:215px;padding:8px 0 0}
+.sceneart svg{width:min(100%,650px);height:auto;max-height:300px;overflow:visible}
+.actionbar{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px 0 0}
+.action{background:var(--navy);color:white;border-radius:14px;padding:12px 19px;font-weight:800;box-shadow:0 5px 0 #0b2439;transition:transform .12s,box-shadow .12s}
+.action:active{transform:translateY(3px);box-shadow:0 2px 0 #0b2439}
+.action.secondary{background:#fff;color:#24516a;border:1px solid #d3e2e4;box-shadow:0 4px 0 #dce7e8}
+.action.gold{background:#ffca66;color:#513c16;box-shadow:0 5px 0 #dba849}
+.hint{display:flex;gap:10px;align-items:flex-start;background:#fff7e3;border:1px solid #f4e4b7;border-radius:16px;padding:12px 14px;margin-top:14px;font-size:14px;line-height:1.9;color:#5a4a2d}
+.hint .bulb{font-size:22px;flex:none}
+.feedback{margin-top:12px;min-height:48px;background:#e7f6f1;border:1px solid #cfeae0;border-radius:14px;padding:10px 14px;line-height:1.8;font-size:14px;color:#215b50}
+.fact{margin-top:10px;padding:13px 15px;border-radius:15px;background:#173f59;color:white;line-height:1.9;font-weight:700;font-size:14px}
+.fact b{color:#ffd27c}
+.footer{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:15px 18px;background:#f7faf9;border-top:1px solid #e6eeee}
+.footer small{color:#718696;font-size:11px}
+.navbtn{background:#e5eff0;color:#20465c;padding:10px 15px;border-radius:12px;font-weight:800}
+.navbtn:disabled{opacity:.35;cursor:not-allowed}
+svg .bob{transform-box:fill-box;transform-origin:center}
+svg .shake{animation:shake .12s linear infinite alternate}
+svg .bounce{animation:bounce .2s ease-in-out infinite alternate}
+svg .wave{animation:wave .22s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes shake{from{transform:translateY(-4px) rotate(-1deg)}to{transform:translateY(4px) rotate(1deg)}}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-13px)}}
+@keyframes wave{from{transform:scaleY(.5)}to{transform:scaleY(1.5)}}
+.smallnote{font-size:12px;color:#60788a;margin-top:9px;line-height:1.8}
+@media(max-width:620px){
+ .shell{margin:0;padding:0}.app{border-radius:0;min-height:100vh}
+ .top{padding:20px 16px 16px}.content{padding:12px}
+ .logo{width:57px;height:57px;border-radius:18px;font-size:32px}
+ .steps{gap:5px}.stepbtn{min-height:67px;padding:7px 2px;border-radius:12px}
+ .stepbtn .em{font-size:21px}.stepbtn .st{font-size:10px}
+ .scene{padding:14px;min-height:290px}.sceneart{min-height:190px}
+ .footer{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="app">
+<header class="top">
+ <div class="toprow">
+  <div class="logo">🧑‍🔬</div>
+  <div><h1>ماجراجویی در دنیای صدا</h1><p class="subtitle">آزمایشگاه کوچک دانشمندان کلاس دوم</p></div>
+ </div>
+ <div class="topmeta">
+  <span class="pill">✨ پنج ایستگاه کشف صدا</span>
+  <div class="progresswrap"><span class="progresslabel" id="progressText">ایستگاه ۱ از ۵</span><div class="progress"><span id="progressBar"></span></div></div>
+ </div>
+</header>
+<main class="content">
+<nav class="steps" aria-label="ایستگاه‌های آزمایشگاه">
+ <button class="stepbtn active" data-step="0"><span class="num">ایستگاه ۱</span><span class="em">🥁</span><span class="st">طبل و برنج</span></button>
+ <button class="stepbtn" data-step="1"><span class="num">ایستگاه ۲</span><span class="em">🎸</span><span class="st">سیم گیتار</span></button>
+ <button class="stepbtn" data-step="2"><span class="num">ایستگاه ۳</span><span class="em">🎼</span><span class="st">سنتور</span></button>
+ <button class="stepbtn" data-step="3"><span class="num">ایستگاه ۴</span><span class="em">🎹</span><span class="st">بلز</span></button>
+ <button class="stepbtn" data-step="4"><span class="num">ایستگاه ۵</span><span class="em">🫧</span><span class="st">بطری‌ها</span></button>
+</nav>
+<section class="scene" id="scene">
+ <div class="scenehead"><div><div class="kicker" id="kicker">ایستگاه اول · کشف ارتعاش</div><h2 id="title">به طبل ضربه بزن!</h2><p class="intro" id="intro">چند دانه برنج روی پوست طبل ریخته‌ایم. حالا ضربه بزن و با دقت نگاه کن!</p></div><span class="pill" style="background:#fff;color:#39717a;border-color:#d5e8e5">🔎 مشاهده کن</span></div>
+ <div class="sceneart" id="art"></div>
+ <div class="actionbar" id="actions"></div>
+ <div class="feedback" id="feedback" aria-live="polite">👆 روی دکمه‌ی «ضربه بزن» بزن و حرکت دانه‌های برنج را تماشا کن.</div>
+</section>
+<div class="hint" id="hint"><span class="bulb">💡</span><div>به دانه‌های برنج نگاه کن؛ آیا با ضربه، آن‌ها تکان می‌خورند؟</div></div>
+<div class="fact" id="fact">وقتی به طبل <b>ضربه</b> می‌زنیم، پوست طبل <b>می‌لرزد</b>. این لرزش را <b>ارتعاش</b> می‌نامیم و باعث تولید صدا می‌شود.</div>
+</main>
+<footer class="footer">
+ <button class="navbtn" id="prev" disabled>→ مرحله قبل</button>
+ <small>علوم دوم دبستان · فصل صدا</small>
+ <button class="navbtn" id="next">مرحله بعد ←</button>
+</footer>
+</div>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let current=0,ctx=null;
+function audio(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;if(!ctx)ctx=new A();if(ctx.state==='suspended')ctx.resume();return ctx}
+function play(freq=300,dur=.35,vol=.12,type='sine'){
+ const c=audio();if(!c)return;
+ const o=c.createOscillator(),g=c.createGain(),t=c.currentTime;
+ o.type=type;o.frequency.setValueAtTime(freq,t);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.025);
+ g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+.03);
+}
+function svg(markup){$('art').innerHTML=markup}
+function btn(label,cls,fn){const b=document.createElement('button');b.className='action '+(cls||'');b.textContent=label;b.addEventListener('click',fn);$('actions').appendChild(b)}
+function setFeedback(s){$('feedback').textContent=s}
+function updateNav(){
+ document.querySelectorAll('.stepbtn').forEach((b,i)=>{b.classList.toggle('active',i===current);b.classList.toggle('done',i<current)});
+ $('progressText').textContent='ایستگاه '+(current+1)+' از ۵';
+ $('progressBar').style.width=((current+1)*20)+'%';
+ $('prev').disabled=current===0;$('next').textContent=current===4?'مرور دوباره ↻':'مرحله بعد ←';
+}
+const riceSVG=`
+<svg viewBox="0 0 620 280" role="img" aria-label="طبل کارتونی با دانه‌های برنج روی پوست آن">
+<ellipse cx="310" cy="228" rx="180" ry="22" fill="#bfd7d4"/>
+<path d="M140 112 L164 222 Q310 267 456 222 L480 112Z" fill="#d98749" stroke="#98552e" stroke-width="7"/>
+<path d="M158 116 L177 209 Q310 245 443 209 L462 116Z" fill="#f3b86d" stroke="#a96437" stroke-width="4"/>
+<ellipse id="drumskin" cx="310" cy="115" rx="170" ry="43" fill="#fff1d2" stroke="#9d683f" stroke-width="8"/>
+<path d="M154 125 Q310 161 466 125" fill="none" stroke="#e1c49b" stroke-width="3"/>
+<g id="riceGroup" fill="#fffdf2" stroke="#c9b991" stroke-width="1.5">
+<ellipse cx="230" cy="102" rx="9" ry="3.7" transform="rotate(-25 230 102)"/><ellipse cx="265" cy="119" rx="9" ry="3.7" transform="rotate(18 265 119)"/>
+<ellipse cx="302" cy="96" rx="9" ry="3.7" transform="rotate(-12 302 96)"/><ellipse cx="339" cy="117" rx="9" ry="3.7" transform="rotate(30 339 117)"/>
+<ellipse cx="375" cy="99" rx="9" ry="3.7" transform="rotate(-20 375 99)"/><ellipse cx="405" cy="119" rx="9" ry="3.7" transform="rotate(12 405 119)"/>
+<ellipse cx="287" cy="133" rx="9" ry="3.7" transform="rotate(5 287 133)"/><ellipse cx="350" cy="137" rx="9" ry="3.7" transform="rotate(-18 350 137)"/>
+</g>
+<g id="drumstick" transform="rotate(-24 485 53)"><rect x="477" y="13" width="17" height="93" rx="8" fill="#bd7544" stroke="#8c512e" stroke-width="3"/><ellipse cx="485" cy="13" rx="10" ry="13" fill="#e8b17a"/></g>
+<g fill="none" stroke="#f0a83e" stroke-width="4" stroke-linecap="round" opacity=".9"><path d="M115 73q-20 18 0 35"/><path d="M505 73q20 18 0 35"/></g>
+<text x="310" y="270" text-anchor="middle" fill="#55717c" font-size="14" font-weight="bold">دانه‌های برنج روی پوست طبل</text>
+</svg>`;
+const guitarSVG=`
+<svg viewBox="0 0 620 280" role="img" aria-label="گیتار کارتونی با سیم‌های مرتعش">
+<ellipse cx="310" cy="246" rx="180" ry="15" fill="#c9dcd8"/>
+<path d="M286 148 C235 133 193 156 185 202 C177 244 211 263 249 245 C275 232 285 210 310 210 C335 210 345 232 371 245 C409 263 443 244 435 202 C427 156 385 133 334 148Z" fill="#e99a4e" stroke="#a95e32" stroke-width="6"/>
+<path d="M286 151 Q310 127 334 151 L330 203 Q310 219 290 203Z" fill="#f5bd71" stroke="#a95e32" stroke-width="4"/>
+<circle cx="310" cy="187" r="20" fill="#75432e" stroke="#f8d69c" stroke-width="5"/>
+<path d="M299 148 L321 148 L330 34 L290 34Z" fill="#b8794b" stroke="#784b30" stroke-width="5"/>
+<path d="M290 34 L290 21 L321 21 L321 34" fill="#f1c48b" stroke="#784b30" stroke-width="4"/>
+<g stroke="#fff1d2" stroke-width="2.5" id="guitarStrings">
+<path d="M298 29 L298 225"/><path d="M303 29 L303 225"/><path d="M308 29 L308 225"/><path d="M313 29 L313 225"/><path d="M318 29 L318 225"/>
+</g>
+<g fill="#f4d18e"><circle cx="298" cy="25" r="4"/><circle cx="303" cy="25" r="4"/><circle cx="308" cy="25" r="4"/><circle cx="313" cy="25" r="4"/><circle cx="318" cy="25" r="4"/></g>
+<g id="guitarWaves" fill="none" stroke="#24a2a0" stroke-width="4" stroke-linecap="round"><path d="M267 85q-18 17 0 34"/><path d="M350 85q18 17 0 34"/><path d="M250 72q-30 30 0 60"/><path d="M367 72q30 30 0 60"/></g>
+<text x="310" y="274" text-anchor="middle" fill="#55717c" font-size="14" font-weight="bold">سیم‌ها با ضربه به حرکت درمی‌آیند</text>
+</svg>`;
+const santurSVG=`
+<svg viewBox="0 0 620 280" role="img" aria-label="سنتور کارتونی با سیم بلند و کوتاه">
+<path d="M116 88 L504 88 L470 229 Q310 260 150 229Z" fill="#c8874e" stroke="#88502e" stroke-width="7"/>
+<path d="M133 100 L487 100 L456 214 Q310 241 164 214Z" fill="#eab16d" stroke="#f6d29a" stroke-width="4"/>
+<path d="M160 111 L460 111 M154 125 L466 125 M151 139 L469 139 M148 153 L472 153 M145 167 L475 167 M142 181 L478 181" stroke="#fff0cb" stroke-width="2.5"/>
+<path d="M180 94 L180 218 M440 94 L440 218" stroke="#9d653b" stroke-width="7"/>
+<g stroke="#f7e3b8" stroke-width="2"><path d="M180 107 L440 107"/><path d="M180 121 L440 121"/><path d="M180 135 L440 135"/><path d="M180 149 L440 149"/><path d="M180 163 L440 163"/><path d="M180 177 L440 177"/></g>
+<g id="shortSantur" stroke="#20a3a1" stroke-width="4"><path d="M315 108 L440 108"/><path d="M315 122 L440 122"/></g>
+<g id="longSantur" stroke="#db8b3e" stroke-width="4"><path d="M180 164 L440 164"/><path d="M180 178 L440 178"/></g>
+<g id="santurHammer" transform="rotate(-22 305 50)"><rect x="297" y="26" width="13" height="70" rx="6" fill="#b87848"/><rect x="284" y="20" width="39" height="15" rx="7" fill="#f3c58b" stroke="#9d643e" stroke-width="3"/></g>
+<text x="375" y="78" fill="#177b80" font-size="16" font-weight="bold">سیم کوتاه</text>
+<text x="206" y="202" fill="#a65c29" font-size="16" font-weight="bold">سیم بلند</text>
+<text x="310" y="270" text-anchor="middle" fill="#55717c" font-size="14" font-weight="bold">به هر سیم جداگانه ضربه بزن</text>
+</svg>`;
+const bellsSVG=`
+<svg viewBox="0 0 620 280" role="img" aria-label="ساز بلز کارتونی با تیغه‌های کوتاه و بلند">
+<ellipse cx="310" cy="236" rx="220" ry="18" fill="#c9dcd8"/>
+<path d="M92 205 Q310 235 528 205 L508 228 Q310 258 112 228Z" fill="#bd7444" stroke="#87502e" stroke-width="5"/>
+<g id="bars">
+<rect x="115" y="145" width="78" height="45" rx="8" fill="#e85f56" stroke="#a53e3d" stroke-width="4"/>
+<rect x="205" y="128" width="78" height="62" rx="8" fill="#f2a83e" stroke="#b87925" stroke-width="4"/>
+<rect x="295" y="108" width="78" height="82" rx="8" fill="#62b7a3" stroke="#348675" stroke-width="4"/>
+<rect x="385" y="88" width="78" height="102" rx="8" fill="#6ba6dc" stroke="#3b709f" stroke-width="4"/>
+</g>
+<g fill="#fff8e9" opacity=".7"><rect x="126" y="153" width="56" height="7" rx="3"/><rect x="216" y="136" width="56" height="7" rx="3"/><rect x="306" y="116" width="56" height="7" rx="3"/><rect x="396" y="96" width="56" height="7" rx="3"/></g>
+<g id="mallet" transform="rotate(-30 485 50)"><rect x="478" y="35" width="12" height="105" rx="6" fill="#b97b4d"/><circle cx="484" cy="31" r="18" fill="#f0c58f" stroke="#9c653d" stroke-width="4"/></g>
+<text x="155" y="128" text-anchor="middle" fill="#a94a43" font-size="15" font-weight="bold">کوتاه</text>
+<text x="425" y="70" text-anchor="middle" fill="#376b9c" font-size="15" font-weight="bold">بلند</text>
+<text x="310" y="270" text-anchor="middle" fill="#55717c" font-size="14" font-weight="bold">تیغه‌های فلزی بلز</text>
+</svg>`;
+const bottlesSVG=`
+<svg viewBox="0 0 620 280" role="img" aria-label="دو بطری مشابه با مقدار آب متفاوت">
+<ellipse cx="310" cy="240" rx="225" ry="17" fill="#c9dcd8"/>
+<g id="bottle1">
+<path d="M145 73 L145 52 Q145 43 157 43 L179 43 Q191 43 191 52 L191 73 Q223 89 226 119 L226 213 Q226 230 209 230 L127 230 Q110 230 110 213 L110 119 Q113 89 145 73Z" fill="#c8e9f4" stroke="#4b9db2" stroke-width="5"/>
+<path d="M114 177 Q168 168 222 177 L222 213 Q222 226 209 226 L127 226 Q114 226 114 213Z" fill="#56b9d1" opacity=".85"/>
+<path d="M143 43 L143 27 L193 27 L193 43" fill="#f7d58d" stroke="#ad8046" stroke-width="4"/>
+<path d="M147 27 L189 27" stroke="#ad8046" stroke-width="5"/>
+<path d="M124 108 Q168 93 212 108" fill="none" stroke="#ffffff" stroke-width="4" opacity=".8"/>
+</g>
+<g id="bottle2">
+<path d="M429 73 L429 52 Q429 43 441 43 L463 43 Q475 43 475 52 L475 73 Q507 89 510 119 L510 213 Q510 230 493 230 L411 230 Q394 230 394 213 L394 119 Q397 89 429 73Z" fill="#c8e9f4" stroke="#4b9db2" stroke-width="5"/>
+<path d="M398 115 Q452 105 506 115 L506 213 Q506 226 493 226 L411 226 Q398 226 398 213Z" fill="#56b9d1" opacity=".85"/>
+<path d="M427 43 L427 27 L477 27 L477 43" fill="#f7d58d" stroke="#ad8046" stroke-width="4"/>
+<path d="M431 27 L473 27" stroke="#ad8046" stroke-width="5"/>
+<path d="M408 108 Q452 94 496 108" fill="none" stroke="#ffffff" stroke-width="4" opacity=".8"/>
+</g>
+<g fill="none" stroke="#e5a84c" stroke-width="4" stroke-linecap="round"><path d="M90 62q-20 14 0 28"/><path d="M75 48q-31 28 0 56"/><path d="M545 62q20 14 0 28"/><path d="M560 48q31 28 0 56"/></g>
+<text x="168" y="258" text-anchor="middle" fill="#55717c" font-size="14" font-weight="bold">آب کم · هوای بیشتر</text>
+<text x="452" y="258" text-anchor="middle" fill="#55717c" font-size="14" font-weight="bold">آب زیاد · هوای کمتر</text>
+</svg>`;
+function showStep(i){
+ current=i;updateNav();$('actions').innerHTML='';
+ const steps=[
+ {k:'ایستگاه اول · کشف ارتعاش',t:'به طبل ضربه بزن!',d:'چند دانه برنج روی پوست طبل ریخته‌ایم. حالا ضربه بزن و با دقت نگاه کن!',art:riceSVG,h:'به دانه‌های برنج نگاه کن؛ آیا با ضربه، آن‌ها تکان می‌خورند؟',f:'وقتی به طبل <b>ضربه</b> می‌زنیم، پوست طبل <b>می‌لرزد</b>. این لرزش را <b>ارتعاش</b> می‌نامیم و باعث تولید صدا می‌شود.'},
+ {k:'ایستگاه دوم · لرزش سیم‌ها',t:'گیتار را به صدا درآور!',d:'به سیم‌های گیتار ضربه بزن و ببین چه اتفاقی برای سیم‌ها می‌افتد.',art:guitarSVG,h:'به خط‌های رنگی کنار سیم‌ها دقت کن؛ آن‌ها حرکت و لرزش سیم را نشان می‌دهند.',f:'وقتی به سیم‌های گیتار <b>ضربه</b> می‌زنیم، سیم‌ها حرکت می‌کنند و <b>می‌لرزند</b>. این لرزش باعث تولید <b>صدا</b> می‌شود.'},
+ {k:'ایستگاه سوم · صدای زیر و بم در سنتور',t:'به سیم‌های سنتور ضربه بزن!',d:'یک بار سیم کوتاه‌تر و یک بار سیم بلندتر را انتخاب کن. به تفاوت صدایشان گوش بده.',art:santurSVG,h:'فکر می‌کنی کدام سیم صدای نازک‌تر دارد؟ اول حدس بزن، بعد هر دو را امتحان کن.',f:'وقتی به <b>سیم کوتاه‌تر</b> ضربه می‌زنیم، صدای آن <b>نازک‌تر و زیرتر</b> است. سیم بلندتر صدای <b>کلفت‌تر و بم‌تر</b> دارد.'},
+ {k:'ایستگاه چهارم · بلز رنگارنگ',t:'با بلز موسیقی بساز!',d:'به تیغه‌ی فلزی کوتاه و بعد به تیغه‌ی بلند ضربه بزن. صدای آن‌ها را مقایسه کن.',art:bellsSVG,h:'در بلز، طول قسمت‌های فلزی یکسان نیست. با انتخاب هر تیغه، صدای آن را بشنو.',f:'وقتی به قسمت آهنی <b>کوتاه‌تر</b> بلز ضربه می‌زنیم، صدا <b>نازک‌تر و زیرتر</b> است. قسمت بلندتر صدای <b>کلفت‌تر و بم‌تر</b> دارد.'},
+ {k:'ایستگاه پنجم · راز بطری‌های آوازخوان',t:'در بطری‌ها فوت کن!',d:'دو بطری مشابه داریم؛ یکی آب کم دارد و دیگری آب زیاد. به دهانه‌ی هر کدام فوت کن و صدا را مقایسه کن.',art:bottlesSVG,h:'در این آزمایش، صدای بطری را هوای داخل آن ایجاد می‌کند. مقدار آب، فضای هوای داخل بطری را تغییر می‌دهد.',f:'در بطری با <b>آب کم</b>، فضای هوای بیشتری وجود دارد و صدا <b>کلفت‌تر و بم‌تر</b> است. در بطری با <b>آب زیاد</b>، فضای هوا کمتر است و صدا <b>نازک‌تر و زیرتر</b> می‌شود.'}
+ ];
+ const s=steps[i];$('kicker').textContent=s.k;$('title').textContent=s.t;$('intro').textContent=s.d;
+ $('hint').innerHTML='<span class="bulb">💡</span><div>'+s.h+'</div>';$('fact').innerHTML=s.f;svg(s.art);
+ setFeedback(i===0?'👆 روی دکمه‌ی «ضربه بزن» بزن و حرکت دانه‌های برنج را تماشا کن.':'👆 آزمایش را انجام بده و به تفاوت صداها و حرکت‌ها دقت کن.');
+ if(i===0){
+  btn('🥁 ضربه بزن!', '', drumHit);btn('دوباره امتحان کن','secondary',drumHit);
+ }else if(i===1){
+  btn('🎸 به سیم گیتار ضربه بزن','',guitarHit);
+ }else if(i===2){
+  btn('سیم کوتاه‌تر · صدای نازک','gold',()=>santurHit(true));
+  btn('سیم بلندتر · صدای کلفت','',()=>santurHit(false));
+ }else if(i===3){
+  btn('تیغه‌ی کوتاه · صدای نازک','gold',()=>bellHit(true));
+  btn('تیغه‌ی بلند · صدای کلفت','',()=>bellHit(false));
+ }else{
+  btn('بطری اول · آب کم','gold',()=>bottleHit(false));
+  btn('بطری دوم · آب زیاد','',()=>bottleHit(true));
+ }
+}
+function drumHit(){
+ const skin=document.getElementById('drumskin'),rice=document.getElementById('riceGroup'),stick=document.getElementById('drumstick');
+ [skin,rice,stick].forEach(e=>{e.classList.remove('shake','bounce');void e.getBBox();});
+ skin.classList.add('shake');rice.classList.add('bounce');stick.classList.add('shake');
+ play(115,.42,.18,'triangle');setTimeout(()=>{skin.classList.remove('shake');rice.classList.remove('bounce');stick.classList.remove('shake')},1100);
+ setFeedback('تق! دانه‌های برنج بالا و پایین پریدند؛ چون پوست طبل پس از ضربه شروع به لرزش و ارتعاش کرد.');
+}
+function guitarHit(){
+ const strings=document.getElementById('guitarStrings'),waves=document.getElementById('guitarWaves');
+ strings.classList.add('wave');waves.classList.add('shake');play(330,.8,.14);
+ setTimeout(()=>{strings.classList.remove('wave');waves.classList.remove('shake')},1000);
+ setFeedback('صدای گیتار را شنیدی؟ سیم‌ها پس از ضربه حرکت کردند و لرزیدند؛ لرزش سیم‌ها صدا تولید کرد.');
+}
+function santurHit(short){
+ const target=document.getElementById(short?'shortSantur':'longSantur');
+ target.classList.add('wave');play(short?660:245,.8,.13);
+ setTimeout(()=>target.classList.remove('wave'),850);
+ setFeedback(short?'دینگ! سیم کوتاه‌تر صدای نازک‌تر و زیرتر تولید کرد.':'دونگ! سیم بلندتر صدای کلفت‌تر و بم‌تر تولید کرد.');
+}
+function bellHit(short){
+ const bars=document.querySelectorAll('#bars rect');const idx=short?0:3;
+ bars[idx].classList.add('bounce');play(short?880:220,.75,.13);
+ setTimeout(()=>bars[idx].classList.remove('bounce'),850);
+ setFeedback(short?'تینگ! تیغه‌ی فلزی کوتاه‌تر صدای نازک‌تر و زیرتر داشت.':'تونگ! تیغه‌ی فلزی بلندتر صدای کلفت‌تر و بم‌تر داشت.');
+}
+function bottleHit(moreWater){
+ const bottle=document.getElementById(moreWater?'bottle2':'bottle1');
+ bottle.classList.add('shake');play(moreWater?590:260,1.05,.14);
+ setTimeout(()=>bottle.classList.remove('shake'),1000);
+ setFeedback(moreWater?'فووو! بطری با آب زیاد، فضای هوای کمتری دارد و صدای نازک‌تر و زیرتری تولید می‌کند.':'فووو! بطری با آب کم، فضای هوای بیشتری دارد و صدای کلفت‌تر و بم‌تری تولید می‌کند.');
+}
+document.querySelectorAll('.stepbtn').forEach(b=>b.addEventListener('click',()=>showStep(+b.dataset.step)));
+$('prev').addEventListener('click',()=>{if(current>0)showStep(current-1)});
+$('next').addEventListener('click',()=>showStep(current===4?0:current+1));
+showStep(0);
+})();
+</script>
+</body>
+</html>
