@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>پیتزای کسری</title>
+<meta name="claude:search" content="بازی آموزشی کسرها برای پایه سوم دبستان به فارسی. بچه‌ها با پیتزا و شکلات کسر را می‌خوانند، رنگ می‌کنند و کسرها را مقایسه می‌کنند. شبیه بازی‌های ریاضی کودکان با امتیاز و ستاره.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff4dc;--card:#fff;--tx:#3b2a1a;--pri:#e8590c;--ok:#2f9e44;--bad:#e03131;--soft:#ffe8cc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1f14;--card:#3a2b1c;--tx:#fff1dc;--soft:#4d3820}}
+:root[data-theme="dark"]{--bg:#2a1f14;--card:#3a2b1c;--tx:#fff1dc;--soft:#4d3820}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}
+#app{max-width:480px;margin:0 auto;padding:14px}
+.card{background:var(--card);border-radius:22px;padding:16px;box-shadow:0 4px 14px #0002;text-align:center}
+h1{font-size:30px;margin:6px 0}h2{font-size:18px;line-height:1.9;margin:8px 0}
+button{font-family:inherit;font-size:18px;font-weight:700;border:0;border-radius:16px;padding:14px;min-height:56px;cursor:pointer;background:var(--pri);color:#fff;width:100%;margin:6px 0}
+button:active{transform:scale(.97)}
+.lv{background:var(--soft);color:var(--tx);text-align:right;display:flex;gap:10px;align-items:center}
+.lv small{font-weight:400;display:block}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.top button{width:auto;min-height:40px;padding:6px 12px;font-size:15px;margin:0;background:var(--soft);color:var(--tx)}
+.bar{flex:1;height:12px;background:var(--soft);border-radius:8px;overflow:hidden}.bar div{height:100%;background:var(--ok);transition:width .4s}
+.fig{margin:8px auto;max-width:300px}.fig svg{width:100%;height:auto}
+.part{cursor:pointer;transition:fill .15s}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:var(--soft);color:var(--tx);font-size:22px}
+.opt.ok{background:var(--ok);color:#fff}.opt.no{background:var(--bad);color:#fff}
+.fr{display:inline-flex;flex-direction:column;align-items:center;line-height:1.25;font-size:26px;font-weight:800;direction:ltr}
+.fr i{display:block;width:100%;height:3px;background:currentColor;border-radius:2px}
+#msg{min-height:80px;margin-top:8px;font-size:17px;line-height:1.9}
+.good{color:var(--ok);font-weight:800}.badc{color:var(--bad);font-weight:800}
+.row{display:flex;justify-content:space-around;align-items:center;margin:8px 0}
+.big{font-size:60px;letter-spacing:6px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const fr=(k,n)=>`<span class="fr"><b>${fa(k)}</b><i></i><b>${fa(n)}</b></span>`;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[rnd(0,a.length-1)];
+const T=6,DEN=[2,3,4,5,6,8];
+let lv,q,score,cur,done,sel;
+const app=document.getElementById('app');
+
+function shape(n,colored,type){
+  const on=type=='c'?'#f2a33a':'#8d5524',off=type=='c'?'#fff3d6':'#f3e0c7';
+  let s='';
+  if(type=='c'){
+    s=`<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="97" fill="#d9a066"/>`;
+    for(let i=0;i<n;i++){
+      const a0=(-90+i*360/n)*Math.PI/180,a1=(-90+(i+1)*360/n)*Math.PI/180;
+      const x0=100+90*Math.cos(a0),y0=100+90*Math.sin(a0),x1=100+90*Math.cos(a1),y1=100+90*Math.sin(a1);
+      s+=`<path class="part" data-i="${i}" d="M100,100 L${x0},${y0} A90,90 0 0 1 ${x1},${y1} Z" fill="${colored(i)?on:off}" stroke="#a4561b" stroke-width="3" stroke-linejoin="round"/>`;
+    }
+    return s+'</svg>';
+  }
+  const w=280/n;
+  s=`<svg viewBox="0 0 290 80"><rect x="0" y="4" width="290" height="72" rx="12" fill="#5c3a1e"/>`;
+  for(let i=0;i<n;i++)s+=`<rect class="part" data-i="${i}" x="${5+i*w}" y="10" width="${w}" height="60" fill="${colored(i)?on:off}" stroke="#5c3a1e" stroke-width="3"/>`;
+  return s+'</svg>';
+}
+const food=t=>t=='c'?'🍕':'🍫';
+
+function head(){return `<div class="top"><button onclick="home()">🏠</button><div class="bar"><div style="width:${(q-1)/T*100}%"></div></div><span>⭐ ${fa(score)}</span></div>`}
+
+function home(){
+  lv=null;
+  app.innerHTML=`<div class="card"><div class="big">🍕🍫</div><h1>پیتزای کسری</h1><h2>با پیتزا و شکلات، کسرها را یاد بگیر و ستاره جمع کن!</h2>
+  <button class="lv" onclick="start(0)"><span style="font-size:34px">🔍</span><span>مرحله ۱: کسر را بخوان<small>کسر رنگی را پیدا کن</small></span></button>
+  <button class="lv" onclick="start(1)"><span style="font-size:34px">🎨</span><span>مرحله ۲: رنگ کن<small>کسر داده شده را رنگ کن</small></span></button>
+  <button class="lv" onclick="start(2)"><span style="font-size:34px">⚖️</span><span>مرحله ۳: کدام بیشتر؟<small>دو کسر را مقایسه کن</small></span></button></div>`;
+}
+function start(l){lv=l;q=0;score=0;next()}
+function next(){if(q>=T)return end();q++;done=false;sel=new Set();cur=gen();draw()}
+
+function gen(){
+  if(lv<2){
+    const n=pick(DEN),k=rnd(1,n-1),type=pick(['c','b']);
+    const o=new Map([[k+'/'+n,[k,n]]]);
+    const cand=[[n-k,n],[k,n+1],[k+1<n?k+1:k-1||1,n],[k,n-1>1?n-1:n+2],[n-k,n+1]];
+    cand.sort(()=>Math.random()-.5);
+    for(const c of cand){if(o.size>=4)break;if(c[0]>=1&&c[0]<c[1])o.set(c[0]+'/'+c[1],c)}
+    return{n,k,type,opts:[...o.values()].sort(()=>Math.random()-.5)};
+  }
+  const t=rnd(0,2);let a,b;
+  if(t==0){const n=pick([3,4,5,6,8]);const k1=rnd(1,n-1);let k2=rnd(1,n-1);if(k2==k1)k2=k1%(n-1)+1;a=[k1,n];b=[k2,n]}
+  else if(t==1){const n1=pick(DEN);let n2=pick(DEN);if(n2==n1)n2=n1==8?2:n1+1;a=[1,n1];b=[1,n2]}
+  else{const p=pick([[1,2,2,4],[1,2,3,6],[1,3,2,6],[2,4,4,8],[1,4,2,8]]);a=[p[0],p[1]];b=[p[2],p[3]];if(Math.random()<.5)[a,b]=[b,a]}
+  const d=a[0]*b[1]-b[0]*a[1];
+  return{a,b,t,ans:d>0?0:d<0?1:2};
+}
+
+function draw(){
+  let h=head();
+  if(lv==0){
+    h+=`<div class="card"><h2>${food(cur.type)} کل به ${fa(cur.n)} قسمت مساوی تقسیم شده. کسر قسمت‌های رنگی کدام است؟</h2><div class="fig">${shape(cur.n,i=>i<cur.k,cur.type)}</div>
+    <div class="opts">${cur.opts.map(o=>`<button class="opt" data-k="${o[0]}" data-n="${o[1]}">${fr(o[0],o[1])}</button>`).join('')}</div><div id="msg"></div></div>`;
+  }else if(lv==1){
+    h+=`<div class="card"><h2>${food(cur.type)} این کسر را رنگ کن:</h2>${fr(cur.k,cur.n)}<div class="fig">${shape(cur.n,()=>false,cur.type)}</div>
+    <button id="chk">بررسی ✅</button><div id="msg"></div></div>`;
+  }else{
+    const f=(x,y)=>`<div class="row">${fr(x[0],x[1])}<div class="fig" style="flex:1;margin:0 14px">${shape(x[1],i=>i<x[0],'b')}</div></div>`;
+    h+=`<div class="card"><h2>🍫 کدام شکلات بیشتر است؟</h2>${f(cur.a)}${f(cur.b)}
+    <div class="opts"><button class="opt" data-c="0">اولی بیشتر است</button><button class="opt" data-c="1">دومی بیشتر است</button></div>
+    <button class="opt" data-c="2">مساوی‌اند</button><div id="msg"></div></div>`;
+  }
+  app.innerHTML=h;
+}
+
+function finish(ok,text){
+  done=true;if(ok)score++;
+  document.getElementById('msg').innerHTML=`<div class="${ok?'good':'badc'}">${ok?pick(['آفرین! 🎉','عالی بود! 🌟','درست گفتی! 👏']):'اشکال نداره، دوباره امتحان می‌کنیم 💪'}</div>${text}<button onclick="next()">${q>=T?'پایان 🏁':'بعدی ◀'}</button>`;
+}
+
+app.addEventListener('click',e=>{
+  if(lv===null||done)return;
+  const o=e.target.closest('.opt'),p=e.target.closest('.part');
+  if(lv==0&&o){
+    const ok=+o.dataset.k==cur.k&&+o.dataset.n==cur.n;
+    o.classList.add(ok?'ok':'no');
+    finish(ok,`همه را به ${fa(cur.n)} قسمت مساوی کردیم و ${fa(cur.k)} قسمت رنگی است، پس کسر ${fr(cur.k,cur.n)} است.`);
+  }else if(lv==1&&p){
+    const i=+p.dataset.i,on=cur.type=='c'?'#f2a33a':'#8d5524',off=cur.type=='c'?'#fff3d6':'#f3e0c7';
+    sel.has(i)?sel.delete(i):sel.add(i);
+    p.setAttribute('fill',sel.has(i)?on:off);
+  }else if(lv==1&&e.target.id=='chk'){
+    const ok=sel.size==cur.k;
+    finish(ok,`در کسر ${fr(cur.k,cur.n)} عدد پایین یعنی کل ${fa(cur.n)} قسمت است و عدد بالا یعنی ${fa(cur.k)} قسمت را رنگ می‌کنیم.`);
+  }else if(lv==2&&o){
+    const ok=+o.dataset.c==cur.ans;
+    o.classList.add(ok?'ok':'no');
+    const why=['وقتی مخرج‌ها برابرند، صورت بزرگ‌تر یعنی قسمت بیشتر.','وقتی صورت‌ها ۱ هستند، هر چه مخرج بزرگ‌تر باشد تکه‌ها کوچک‌ترند.','هر دو به یک اندازه رنگی‌اند، فقط تکه‌بندی‌شان فرق دارد.'][cur.t];
+    finish(ok,why);
+  }
+});
+
+function end(){
+  const s=score>=5?3:score>=3?2:1;
+  app.innerHTML=`<div class="card"><div class="big">${'⭐'.repeat(s)}${'☆'.repeat(3-s)}</div><h1>${s==3?'قهرمان کسرها!':s==2?'خیلی خوب!':'آفرین، ادامه بده!'}</h1>
+  <h2>${fa(score)} جواب درست از ${fa(T)} سؤال</h2><button onclick="start(lv)">دوباره بازی 🔁</button>
+  <button onclick="start((lv+1)%3)" style="background:var(--ok)">مرحله بعد ▶</button><button onclick="home()" style="background:var(--soft);color:var(--tx)">خانه 🏠</button></div>`;
+}
+home();
+</script>
+</body>
+</html>
