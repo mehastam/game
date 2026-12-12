@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ماجراجویی ضرب</title>
+<meta name="claude:search" content="بازی تصویری ریاضی فصل ضرب پایه سوم دبستان با شخصیت کارتونی زربی. سه مرحله: سبدهای سیب برای جمع تکراری، آرایهٔ ستاره برای جدول ضرب و مکعب‌های ده‌تایی و یکی برای ضرب دو رقمی. جان، ستاره و نقشهٔ مراحل دارد.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#e9f6ff;--bg2:#fff3d6;--card:#fff;--ink:#2b2350;--sub:#6b6490;--pri:#6c4cf5;--ok:#1fa971;--bad:#e5484d;--line:#dcd3f5;--star:#f5a623}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17163a;--bg2:#2a2150;--card:#252250;--ink:#f3efff;--sub:#b3aad8;--pri:#9a82ff;--ok:#3ccf91;--bad:#ff6b70;--line:#3b3670;--star:#ffc857}}
+:root[data-theme="dark"]{--bg:#17163a;--bg2:#2a2150;--card:#252250;--ink:#f3efff;--sub:#b3aad8;--pri:#9a82ff;--ok:#3ccf91;--bad:#ff6b70;--line:#3b3670;--star:#ffc857}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:linear-gradient(var(--bg),var(--bg2));color:var(--ink);font-family:'Vazirmatn',Tahoma,sans-serif;min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:480px;padding:14px;position:relative}
+.card{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:16px;text-align:center;box-shadow:0 6px 0 var(--line)}
+h1{font-size:30px;margin:4px 0;font-weight:900}
+p{color:var(--sub);line-height:1.9;margin:6px 0}
+button{font-family:inherit;cursor:pointer;border:0}
+.go{background:var(--pri);color:#fff;font-size:20px;font-weight:700;padding:13px 34px;border-radius:18px;margin-top:12px;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700;font-size:15px}
+.bar{height:12px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb020,#6c4cf5);width:0;transition:width .4s}
+.say{display:flex;align-items:center;gap:8px;text-align:right}
+.bub{flex:1;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:10px 12px;font-weight:700;font-size:17px;line-height:1.7}
+.stage{margin:12px 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:ltr}
+.grp{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;align-items:flex-end;max-width:112px;background:var(--bg);border:2px dashed var(--line);border-radius:14px;padding:6px;min-width:56px}
+.arr{display:grid;gap:3px;background:var(--bg);border:2px dashed var(--line);border-radius:14px;padding:8px}
+.q{font-size:36px;font-weight:900;direction:ltr;unicode-bidi:isolate;margin:6px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.opt{background:var(--bg);color:var(--ink);border:3px solid var(--line);border-radius:18px;font-size:28px;font-weight:900;padding:14px 0;box-shadow:0 4px 0 var(--line)}
+.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.msg{min-height:54px;margin-top:10px;font-weight:700}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.map{display:flex;justify-content:space-around;align-items:center;margin:14px 0}
+.node{width:76px;height:76px;border-radius:50%;background:var(--bg);border:3px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.stars{font-size:40px;color:var(--star);letter-spacing:6px}
+.bounce{animation:bn .6s}
+@keyframes bn{30%{transform:translateY(-14px)}60%{transform:translateY(0)}80%{transform:translateY(-5px)}}
+.shake{animation:sk .4s}
+@keyframes sk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.cf{position:fixed;top:30%;width:10px;height:14px;border-radius:2px;animation:fl 1s forwards;pointer-events:none}
+@keyframes fl{to{transform:translate(var(--x),380px) rotate(540deg);opacity:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="ap" viewBox="0 0 24 24"><circle cx="9" cy="14" r="7.5" fill="#e5484d"/><circle cx="15" cy="14" r="7.5" fill="#e5484d"/><path d="M12 7c0-3 1-4 3-5" stroke="#6b4a2b" stroke-width="2" fill="none"/><ellipse cx="17" cy="4" rx="4" ry="2" fill="#3cb371"/><circle cx="8" cy="11" r="2" fill="#fff" opacity=".4"/></symbol>
+<symbol id="st" viewBox="0 0 24 24"><polygon points="12,1 15,9 23,9 17,14 19,23 12,18 5,23 7,14 1,9 9,9" fill="#ffc21a" stroke="#e59a00" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<div class="app" id="app"></div>
+<script>
+var FA='۰۱۲۳۴۵۶۷۸۹';
+function fa(n){return String(n).replace(/\d/g,function(d){return FA[d]})}
+function r(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=r(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+function rep(s,n){var o='';for(var i=0;i<n;i++)o+=s;return o}
+function ic(id,s){return '<svg width="'+s+'" height="'+s+'"><use href="#'+id+'"/></svg>'}
+var ROD='<svg width="12" height="66" viewBox="0 0 12 66"><rect width="12" height="66" rx="3" fill="#3b9cff"/><path d="M0 6.6h12M0 13.2h12M0 19.8h12M0 26.4h12M0 33h12M0 39.6h12M0 46.2h12M0 52.8h12M0 59.4h12" stroke="#fff" stroke-width="1" opacity=".6"/></svg>';
+var CUBE='<svg width="12" height="12"><rect width="12" height="12" rx="2" fill="#ffa51f" stroke="#fff" stroke-width="1"/></svg>';
+function face(m){
+ var mouth=m=='sad'?'M30 58q10-8 20 0':m=='wow'?'M34 54a6 6 0 1 0 12 0a6 6 0 1 0-12 0':'M28 52q12 14 24 0';
+ var brow=m=='sad'?'<path d="M24 31l10 4M56 31l-10 4" stroke="#2b2350" stroke-width="3" stroke-linecap="round"/>':'';
+ return '<svg width="86" height="86" viewBox="0 0 80 80"><line x1="40" y1="12" x2="40" y2="2" stroke="#2b2350" stroke-width="3"/><circle cx="40" cy="4" r="4" fill="#ffc21a"/><rect x="8" y="12" width="64" height="62" rx="26" fill="#7c5cff"/><ellipse cx="40" cy="48" rx="26" ry="20" fill="#a994ff" opacity=".45"/><circle cx="28" cy="38" r="9" fill="#fff"/><circle cx="52" cy="38" r="9" fill="#fff"/><circle cx="29" cy="39" r="4.5" fill="#2b2350"/><circle cx="53" cy="39" r="4.5" fill="#2b2350"/>'+brow+'<circle cx="18" cy="52" r="4" fill="#ff8fa3" opacity=".7"/><circle cx="62" cy="52" r="4" fill="#ff8fa3" opacity=".7"/><path d="'+mouth+'" stroke="#2b2350" stroke-width="3.5" fill="'+(m=='wow'?'#2b2350':'none')+'" stroke-linecap="round"/></svg>';
+}
+var LV=[{n:'باغ سیب',e:'🍎',t:'جمع تکراری'},{n:'آسمان ستاره‌ها',e:'⭐',t:'جدول ضرب'},{n:'شهر مکعب‌ها',e:'🧱',t:'ضرب دو رقمی'}];
+var PER=5,S,app=document.getElementById('app');
+function mapHTML(cur){return '<div class="map">'+LV.map(function(l,i){return '<div class="node" style="'+(i==cur?'border-color:var(--pri);':'')+(i<cur?'background:var(--ok);color:#fff;':'')+'"><span style="font-size:28px">'+l.e+'</span>'+l.n+'</div>'}).join('')+'</div>'}
+function intro(){
+ app.innerHTML='<div class="card"><div class="bounce" style="display:inline-block">'+face('happy').replace('width="86" height="86"','width="130" height="130"')+'</div><h1>ماجراجویی ضرب</h1><p>سلام! من زربی‌ام. با من سه سرزمین را بگرد، ضرب را یاد بگیر و ستاره جمع کن!</p>'+mapHTML(-1)+'<button class="go" id="s">شروع ماجراجویی</button></div>';
+ document.getElementById('s').onclick=start;
+}
+function start(){S={lv:0,i:0,score:0,lives:3,streak:0,locked:false};next()}
+function make(){
+ var a,b,ans,txt,hint,vis,i;
+ if(S.lv==0){
+  a=r(2,5);b=r(2,6);ans=a*b;txt='در هر سبد '+fa(b)+' سیب است. '+fa(a)+' سبد داریم. جمعاً چند سیب؟';
+  vis='';for(i=0;i<a;i++)vis+='<div class="grp">'+rep(ic('ap',24),b)+'</div>';
+  hint='جمع تکراری: '+rep(fa(b)+' + ',a-1)+fa(b)+' = '+fa(ans)+' ، یعنی '+fa(a)+' × '+fa(b);
+ }else if(S.lv==1){
+  a=r(2,8);b=r(2,9);ans=a*b;txt='ستاره‌ها در '+fa(a)+' ردیف و '+fa(b)+' ستون‌اند. چند ستاره‌اند؟';
+  vis='<div class="arr" style="grid-template-columns:repeat('+b+',auto)">'+rep(ic('st',b>6?22:26),a*b)+'</div>';
+  hint=fa(a)+' ردیف که هر کدام '+fa(b)+' تا دارد: '+fa(a)+' × '+fa(b)+' = '+fa(ans);
+ }else{
+  a=r(11,24);b=r(2,4);ans=a*b;var t=Math.floor(a/10),o=a%10;
+  txt=fa(b)+' جعبه داریم و در هر جعبه '+fa(a)+' مکعب است. جمعاً چند مکعب؟';
+  vis='';for(i=0;i<b;i++)vis+='<div class="grp">'+rep(ROD,t)+rep(CUBE,o)+'</div>';
+  hint=fa(t*10*b)+' (دهتایی‌ها) + '+fa(o*b)+' (یکی‌ها) = '+fa(ans);
+ }
+ var set={};set[ans]=1;var c=[ans],ds=[a,b,1,2,10,5];
+ while(c.length<4){var d=ans+(Math.random()<.5?-1:1)*ds[r(0,ds.length-1)];if(d>0&&!set[d]){set[d]=1;c.push(d)}}
+ return {txt:txt,vis:vis,ans:ans,hint:hint,opts:shuffle(c),eq:a+' × '+b};
+}
+function hearts(){return rep('❤️',S.lives)+rep('🖤',3-S.lives)}
+function next(){
+ if(S.lives<=0)return end(false);
+ if(S.i>=PER){S.lv++;S.i=0;if(S.lv>2)return end(true);return levelUp()}
+ var q=make();S.q=q;S.locked=false;
+ var done=S.lv*PER+S.i;
+ app.innerHTML='<div class="top"><span>'+hearts()+'</span><span>'+LV[S.lv].e+' '+LV[S.lv].n+'</span><span>⭐ '+fa(S.score)+'</span></div><div class="bar"><i style="width:'+(done/(3*PER)*100)+'%"></i></div>'+
+ '<div class="card"><div class="say"><div id="mc">'+face('happy')+'</div><div class="bub">'+q.txt+'</div></div><div class="stage">'+q.vis+'</div>'+(S.lv>0?'<div class="q">'+q.eq+' = ?</div>':'')+
+ '<div class="opts">'+q.opts.map(function(o){return '<button class="opt" data-v="'+o+'">'+fa(o)+'</button>'}).join('')+'</div><div class="msg" id="m"></div></div>';
+ [].forEach.call(document.querySelectorAll('.opt'),function(b){b.onclick=function(){pick(b)}});
+}
+function confetti(){var cs=['#ffc21a','#7c5cff','#1fa971','#e5484d','#3b9cff'];for(var i=0;i<22;i++){var e=document.createElement('i');e.className='cf';e.style.left=r(10,90)+'%';e.style.background=cs[i%5];e.style.setProperty('--x',r(-60,60)+'px');e.style.animationDelay=(i*15)+'ms';document.body.appendChild(e);setTimeout(function(x){x.remove()},1400,e)}}
+function pick(b){
+ if(S.locked)return;S.locked=true;
+ var ok=+b.dataset.v===S.q.ans,m=document.getElementById('m'),mc=document.getElementById('mc');
+ if(ok){S.streak++;var g=1+(S.streak>=3?1:0);S.score+=g;b.classList.add('ok');mc.innerHTML=face('wow');mc.className='bounce';confetti();
+  m.className='msg ok';m.textContent='آفرین! 🎉 '+(g>1?'امتیاز دوبرابر! '+fa(S.streak)+' جواب درست پشت‌سرهم':'یک ستاره گرفتی')}
+ else{S.streak=0;S.lives--;b.classList.add('bad');mc.innerHTML=face('sad');mc.className='shake';
+  [].forEach.call(document.querySelectorAll('.opt'),function(x){if(+x.dataset.v===S.q.ans)x.classList.add('ok')});
+  m.className='msg bad';m.textContent='نزدیک بود! '+S.q.hint}
+ S.i++;setTimeout(next,ok?1000:2800);
+}
+function levelUp(){
+ app.innerHTML='<div class="card"><div class="bounce" style="display:inline-block">'+face('wow')+'</div><h1>سرزمین تمام شد!</h1>'+mapHTML(S.lv)+'<p>بعدی: '+LV[S.lv].n+' ('+LV[S.lv].t+')</p><button class="go" id="n">برویم!</button></div>';
+ document.getElementById('n').onclick=next;
+}
+function end(win){
+ var max=3*PER+6,st=S.score>=max*.7?3:S.score>=max*.45?2:1;if(win)confetti();
+ app.innerHTML='<div class="card"><div class="bounce" style="display:inline-block">'+face(win?'happy':'sad').replace('width="86" height="86"','width="120" height="120"')+'</div><h1>'+(win?'تو قهرمان ضرب شدی! 🏆':'تلاش خوبی بود! 💪')+'</h1><div class="stars">'+rep('★',st)+rep('☆',3-st)+'</div><p>امتیاز تو: '+fa(S.score)+' ستاره</p><p>'+(win?'دوباره بازی کن و رکوردت را بشکن.':'جدول ضرب را مرور کن و دوباره امتحان کن.')+'</p><button class="go" id="a">بازی دوباره</button></div>';
+ document.getElementById('a').onclick=start;
+}
+intro();
+</script>
+</body>
+</html>
